@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sharia Stocks Ultra</title>
+  <meta name="theme-color" content="#0a84ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <h1 id="title">Sharia Stocks Ultra</h1>
+    <span id="subtitle">Realtime prices • News & macro • Sharia filter</span>
+  </div>
+  <div class="right">
+    <button id="langBtn" class="ghost">العربية</button>
+    <button id="installBtn" class="ghost">＋ Home</button>
+    <button id="settingsBtn" class="ghost">⚙︎</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="macroCard">
+    <h2 data-i18n="macro_overview">Macro Overview</h2>
+    <div class="macroGrid">
+      <div class="metric"><div class="lbl">DXY</div><div class="val" id="m_dxy">—</div></div>
+      <div class="metric"><div class="lbl">US 10Y</div><div class="val" id="m_us10y">—</div></div>
+      <div class="metric"><div class="lbl">Brent</div><div class="val" id="m_brent">—</div></div>
+      <div class="metric"><div class="lbl">Gold</div><div class="val" id="m_gold">—</div></div>
+      <div class="metric"><div class="lbl" data-i18n="sentiment">News Sentiment</div><div class="val" id="m_sent">—</div></div>
+    </div>
+  </section>
+
+  <section class="card controlsCard">
+    <div class="controls">
+      <input id="tickerInput" placeholder="AAPL, NVDA, MSFT">
+      <button id="addTickers">Add</button>
+      <button id="fetchLive" class="secondary" data-i18n="fetch_live">Fetch Live</button>
+      <button id="exportBtn" class="secondary" disabled data-i18n="export">Export</button>
+      <button id="resetBtn" class="secondary" data-i18n="reset">Reset</button>
+    </div>
+    <details class="custom">
+      <summary data-i18n="sharia_settings">Sharia settings</summary>
+      <div class="grid2">
+        <label>Standard<select id="standard"><option>AAOIFI</option><option>DJIM</option><option>MSCI</option><option>CUSTOM</option></select></label>
+        <label>Max Debt/MC %<input id="t_debt" type="number" value="30"></label>
+        <label>Max Cash+Int/MC %<input id="t_cash" type="number" value="30"></label>
+        <label>Max Receivables/MC %<input id="t_recv" type="number" value="30"></label>
+        <label>Max Impermissible Rev %<input id="t_imp" type="number" value="5"></label>
+        <label>Blocked sectors<input id="blockedSectors" value="Conventional Finance, Alcohol, Gambling, Pork, Tobacco, Adult, Weapons"></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="listHeader">
+      <div class="col grow">Ticker</div>
+      <div class="col">Price</div>
+      <div class="col">Day %</div>
+      <div class="col">Sharia</div>
+      <div class="col">Signal</div>
+      <div class="col">Chart</div>
+      <div class="col">News</div>
+    </div>
+    <div id="watchlist"></div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="disclaimer">Disclaimer: Educational screener. Not investment advice.</p>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog" class="dialogCard">
+    <h3 data-i18n="settings">Settings</h3>
+    <div class="grid2">
+      <label>Finnhub API (for realtime WS)<input id="k_finnhub" placeholder="paste key"></label>
+      <label>NewsAPI.org<input id="k_news" placeholder="paste key"></label>
+      <label>RapidAPI Yahoo Finance<input id="k_rapid" placeholder="paste key"></label>
+      <label>Alpha Vantage<input id="k_alpha" placeholder="paste key"></label>
+    </div>
+    <div class="row end">
+      <button value="cancel" class="secondary" data-i18n="cancel">Cancel</button>
+      <button id="saveKeys" value="default" data-i18n="save">Save</button>
+    </div>
+    <p class="hint" data-i18n="keys_hint">Keys are saved on your device only.</p>
+  </form>
+</dialog>
+
+<script src="vendor/mini-chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
